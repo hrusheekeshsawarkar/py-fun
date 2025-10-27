@@ -87,18 +87,29 @@ class Calculator:
         
         return factors
 
+    def _to_int_if_whole(self, value):
+        """Convert float to int if it's a whole number, otherwise return float"""
+        if isinstance(value, float) and value.is_integer():
+            return int(value)
+        return value
+
     def add(self, a, b):
-        return self._parse_number(a) + self._parse_number(b)
+        result = self._parse_number(a) + self._parse_number(b)
+        return self._to_int_if_whole(result)
 
     def sub(self, a, b):
-        return self._parse_number(a) - self._parse_number(b)
+        result = self._parse_number(a) - self._parse_number(b)
+        return self._to_int_if_whole(result)
 
     def mul(self, a, b):
-        return self._parse_number(a) * self._parse_number(b)
+        result = self._parse_number(a) * self._parse_number(b)
+        return self._to_int_if_whole(result)
 
     def div(self, a, b):
-        return self._parse_number(a) / self._parse_number(b)
+        result = self._parse_number(a) / self._parse_number(b)
+        return self._to_int_if_whole(result)
 
     def factorize(self, n):
         """Return prime factors of n"""
-        return self._prime_factors(self._parse_number(n))
+        factors = self._prime_factors(self._parse_number(n))
+        return [self._to_int_if_whole(factor) for factor in factors]
