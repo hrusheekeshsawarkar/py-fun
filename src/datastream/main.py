@@ -1,8 +1,8 @@
-from . import Stream
+from stream import Stream
 import random
 
 def main():
-    run_choice = 3
+    run_choice = 51
     #
     run_choices = {
         1:  "Challenge 1, Data streams in Python, run the first example",
@@ -24,6 +24,7 @@ def main():
 
 
     if run_choice == 1:
+        print(f'Challenge 1, Data streams in Python, run the first example')
         # Challenge 1, Data streams in Python, run the first example
         result = Stream(names).source() \
             .filter(lambda n : len(n) == 4) \
@@ -114,3 +115,7 @@ def main():
                 .get()
             #
             print(f'batch {i}: {codes}')
+
+
+if __name__ == '__main__':
+    main()
